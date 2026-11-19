@@ -13,12 +13,6 @@
 <div class="container my-4">
   <div class="d-flex flex-column gap-3 align-items-center">
     
-<div routerLink="/Bookatable" routerLinkActive="active" class="skew-btn-wrapper shadow-sm cursor-pointer nav-item">
-  <div class="skew-btn-content d-flex align-items-center justify-content-center">
-    <span class="fw-bold fs-5 text-uppercase">Book a table</span>
-  </div>
-</div>
-    
     <div class="skew-btn-wrapper shadow-sm cursor-pointer" (click)="goToBar()">
       <div class="skew-btn-content d-flex align-items-center justify-content-center">
         <span class="fw-bold fs-5 text-uppercase">Bar</span>
@@ -51,6 +45,57 @@
       </p>
     </div>
   </div>
+  <br>
+
+  <section class="best-sellers-section">
+    <div class="section-header">
+        <h1 class="section-title">Guest Favorites</h1>
+        <div class="title-underline"></div>
+    </div>
+
+    <div class="dishes-grid">
+        <div *ngFor="let i of randomIndices" class="dish-card">
+            <div class="top-dish-badge">
+                👑 TOP DISH
+            </div>
+            <div class="dish-image-container">
+                <img [src]="labels['topdish' + i + 'image']" alt="Dish" class="dish-image">
+            </div>
+            <div class="dish-content">
+                <span class="dish-category"></span>
+                <h2 class="dish-title">{{ labels['topdish' + i] }}</h2>
+                <p class="dish-description">{{ labels['topdish' + i + 'd'] }}</p>
+                <div class="dish-rating-container">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="rating-number">5.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <div class="category-carousel-container mt-2">
+  <div class="category-carousel">
+    @for (item of this.menu; track $index) {
+      <div 
+        class="category-item cursor-pointer"
+        (click)="this.seeProducts(item.categories)">
+        
+        <div class="category-circle position-relative overflow-hidden shadow-sm">
+          <div class="card-bg-pattern"></div>
+          <i class="fas fa-utensils position-relative z-1"></i>
+        </div>
+        <span class="category-name">{{ item.shortname }}</span>
+      </div>
+    }
+  </div>
+</div>
 
 <div class="row justify-content-center g-3 mt-2 px-3">
   @for (item of this.menu; track $index) {
@@ -68,7 +113,7 @@
   }
 </div>
 
-  <br>
+  <br><br>
 
   <div class="hero">
     <div class="overlay"></div>
