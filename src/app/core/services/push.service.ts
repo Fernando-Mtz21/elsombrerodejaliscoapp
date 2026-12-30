@@ -5,6 +5,7 @@ import {
   PushNotifications,
   Token,
 } from '@capacitor/push-notifications';
+import { environment } from '@environments/environment.development';
 import { NotificationService } from '@services/notification.service';
 
 @Injectable({ providedIn: 'root' })
@@ -12,7 +13,7 @@ export class PushService {
   constructor(private notificationService: NotificationService) {}
 
   public async init(): Promise<void> {
-    if (!Capacitor.isNativePlatform()) {
+    if (!environment.pushEnabled || !Capacitor.isNativePlatform()) {
       return;
     }
 
